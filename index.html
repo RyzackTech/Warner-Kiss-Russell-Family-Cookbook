@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Warner / Kiss / Russell Family Cookbook</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Merriweather (serif) & Lato (sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: '#4a2e1b',
+            cinnamon: '#8b5a2b',
+            'cinnamon-light': '#b07d4f',
+            parchment: '#fbf7f2',
+            'parchment-dark': '#f3ede6',
+            'parchment-border': '#dfd3c3',
+            charcoal: '#2c241e',
+            'charcoal-muted': '#5c4e43',
+          },
+          fontFamily: {
+            serif: ['"Merriweather"', 'Georgia', 'serif'],
+            sans: ['"Lato"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base heirloom styling */
+    body {
+      background-color: #f3ede6;
+      color: #2c241e;
+      font-family: 'Lato', system-ui, sans-serif;
+    }
+
+    /* Subtle paper texture effect */
+    .paper-card {
+      background-color: #fbf7f2;
+      box-shadow: 0 10px 30px -10px rgba(74, 46, 27, 0.12), 0 4px 10px -4px rgba(74, 46, 27, 0.06);
+    }
+
+    /* Double-bordered heirloom cover frame */
+    .heirloom-frame {
+      border: 3px double #8b5a2b;
+      outline: 1px solid #d4c4b0;
+      outline-offset: -10px;
+    }
+
+    /* Smooth view transitions */
+    .view-section {
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Print-friendly styles */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #2c241e !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .paper-card {
+        box-shadow: none !important;
+        border: none !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-cinnamon/20 selection:text-espresso">
+
+  <!-- Top Navigation Bar (Hidden on Print) -->
+  <header class="no-print sticky top-0 z-30 bg-espresso text-parchment shadow-md border-b border-cinnamon/50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <!-- Brand -->
+      <button onclick="showView('cover')" class="text-left group focus:outline-none">
+        <span class="block text-[10px] uppercase tracking-[0.2em] text-parchment-dark/80 font-sans">Heirloom Kitchen Collection</span>
+        <span class="font-serif text-base sm:text-lg font-bold tracking-tight group-hover:text-parchment-dark transition-colors">
+          Warner / Kiss / Russell Cookbook
+        </span>
+      </button>
+
+      <!-- Navigation Tabs & Recipe Page Links -->
+      <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto pb-0.5 sm:pb-0" aria-label="Cookbook navigation">
+        <button data-nav="cover" onclick="showView('cover')" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-bold transition-all whitespace-nowrap cursor-pointer">
+          Cover
+        </button>
+        <button data-nav="toc" onclick="showView('toc')" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-bold transition-all whitespace-nowrap cursor-pointer">
+          Table of Contents
+        </button>
+        <!-- Replace href with your Google Sites Baked Lasagna subpage URL if embedding -->
+        <a href="lasagna.html" class="px-3 py-1.5 rounded-lg text-sm font-bold text-parchment-dark/90 hover:bg-parchment/10 transition-all whitespace-nowrap">
+          Baked Lasagna →
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+    <!-- ==================== VIEW 1: COVER PAGE ==================== -->
+    <section id="view-cover" class="view-section">
+      <div class="paper-card rounded-2xl p-5 sm:p-10">
+        <div class="heirloom-frame rounded-xl px-6 py-12 sm:px-14 sm:py-16 text-center flex flex-col items-center">
+          <p class="text-xs sm:text-sm uppercase tracking-[0.25em] text-cinnamon font-bold mb-6">
+            ✦ &nbsp; Heirloom Kitchen Collection &nbsp; ✦
+          </p>
+
+          <h1 class="font-serif text-3xl sm:text-5xl font-black text-espresso leading-tight mb-2">
+            The Warner / Kiss / Russell
+          </h1>
+          <h2 class="font-serif text-2xl sm:text-3xl font-normal text-cinnamon mb-6">
+            Family Cookbook
+          </h2>
+
+          <div class="w-24 h-0.5 bg-cinnamon/60 rounded-full mb-6"></div>
+
+          <p class="font-serif italic text-base sm:text-lg text-charcoal-muted max-w-xl leading-relaxed mb-8">
+            Treasured recipes, stories, and kitchen secrets passed down through the generations.
+          </p>
+
+          <!-- Metadata -->
+          <div class="bg-parchment-dark border border-parchment-border rounded-xl px-6 py-4 mb-8 w-full max-w-md text-sm sm:text-base text-charcoal space-y-1.5">
+            <p><span class="font-bold text-espresso">Compiled by:</span> Michael</p>
+            <p><span class="font-bold text-espresso">Started:</span> December 19, 2026</p>
+          </div>
+
+          <!-- Dashed Photo Placeholder Box -->
+          <div class="w-full max-w-md border-2 border-dashed border-cinnamon/45 bg-parchment-dark/60 rounded-xl p-8 sm:p-10 mb-8 text-center">
+            <svg class="w-10 h-10 mx-auto mb-3 text-cinnamon/60" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+            </svg>
+            <p class="text-sm italic text-charcoal-muted">
+              [Optional: Insert a favorite family dinner photo or a picture of your family's kitchen right here]
+            </p>
+          </div>
+
+          <!-- CTA Buttons (Hidden on Print) -->
+          <div class="no-print flex flex-wrap justify-center gap-3">
+            <button onclick="showView('toc')" class="px-6 py-2.5 rounded-xl bg-espresso hover:bg-cinnamon text-parchment font-bold text-sm shadow transition-colors cursor-pointer">
+              Open Table of Contents
+            </button>
+            <!-- Replace href with your Google Sites Baked Lasagna subpage URL if embedding -->
+            <a href="lasagna.html" class="px-6 py-2.5 rounded-xl bg-parchment-dark hover:bg-parchment-border text-espresso border border-cinnamon/40 font-bold text-sm transition-colors">
+              Jump to Baked Lasagna →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: TABLE OF CONTENTS ==================== -->
+    <section id="view-toc" class="view-section hidden">
+      <div class="paper-card rounded-2xl p-6 sm:p-10 border border-parchment-border">
+        <div class="text-center border-b-2 border-cinnamon/30 pb-6 mb-8">
+          <p class="text-xs uppercase tracking-[0.2em] text-cinnamon font-bold mb-2">The Warner / Kiss / Russell Family Cookbook</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso">Table of Contents</h2>
+        </div>
+
+        <div class="space-y-8">
+          <!-- Chapter 1 -->
+          <div>
+            <h3 class="font-serif text-xl font-bold text-espresso border-b border-cinnamon/40 pb-2 mb-3 flex items-center justify-between">
+              <span>Appetizers &amp; Snacks</span>
+              <span class="text-xs font-sans font-normal text-charcoal-muted uppercase tracking-wider">Chapter 1</span>
+            </h3>
+            <ul class="space-y-2 text-sm sm:text-base text-charcoal-muted italic pl-1">
+              <li class="flex justify-between items-baseline">
+                <span>[Recipe Name]</span>
+                <span class="flex-1 mx-3 border-b border-dotted border-parchment-border"></span>
+                <span>Page [#]</span>
+              </li>
+              <li class="flex justify-between items-baseline">
+                <span>[Recipe Name]</span>
+                <span class="flex-1 mx-3 border-b border-dotted border-parchment-border"></span>
+                <span>Page [#]</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Chapter 2 (Link to Baked Lasagna Page) -->
+          <div>
+            <h3 class="font-serif text-xl font-bold text-espresso border-b border-cinnamon/40 pb-2 mb-3 flex items-center justify-between">
+              <span>Main Dishes</span>
+              <span class="text-xs font-sans font-normal text-charcoal-muted uppercase tracking-wider">Chapter 2</span>
+            </h3>
+            <ul class="space-y-2 text-sm sm:text-base pl-1">
+              <li>
+                <!-- Replace href with your Google Sites Baked Lasagna subpage URL if embedding -->
+                <a href="lasagna.html" class="w-full flex justify-between items-baseline group py-1.5 px-2 -mx-2 rounded-lg hover:bg-parchment-dark transition-colors">
+                  <span class="font-bold text-espresso group-hover:text-cinnamon transition-colors">
+                    Baked Lasagna <span class="font-normal italic text-charcoal-muted text-sm">(Nana)</span>
+                  </span>
+                  <span class="flex-1 mx-3 border-b border-dotted border-cinnamon/40"></span>
+                  <span class="font-bold text-cinnamon text-sm whitespace-nowrap">View Recipe →</span>
+                </a>
+              </li>
+              <li class="flex justify-between items-baseline text-charcoal-muted italic">
+                <span>[Recipe Name]</span>
+                <span class="flex-1 mx-3 border-b border-dotted border-parchment-border"></span>
+                <span>Page [#]</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Chapter 3 -->
+          <div>
+            <h3 class="font-serif text-xl font-bold text-espresso border-b border-cinnamon/40 pb-2 mb-3 flex items-center justify-between">
+              <span>Sides &amp; Salads</span>
+              <span class="text-xs font-sans font-normal text-charcoal-muted uppercase tracking-wider">Chapter 3</span>
+            </h3>
+            <ul class="space-y-2 text-sm sm:text-base text-charcoal-muted italic pl-1">
+              <li class="flex justify-between items-baseline">
+                <span>[Recipe Name]</span>
+                <span class="flex-1 mx-3 border-b border-dotted border-parchment-border"></span>
+                <span>Page [#]</span>
+              </li>
+              <li class="flex justify-between items-baseline">
+                <span>[Recipe Name]</span>
+                <span class="flex-1 mx-3 border-b border-dotted border-parchment-border"></span>
+                <span>Page [#]</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Chapter 4 -->
+          <div>
+            <h3 class="font-serif text-xl font-bold text-espresso border-b border-cinnamon/40 pb-2 mb-3 flex items-center justify-between">
+              <span>Breads, Baking &amp; Desserts</span>
+              <span class="text-xs font-sans font-normal text-charcoal-muted uppercase tracking-wider">Chapter 4</span>
+            </h3>
+            <ul class="space-y-2 text-sm sm:text-base text-charcoal-muted italic pl-1">
+              <li class="flex justify-between items-baseline">
+                <span>[Recipe Name]</span>
+                <span class="flex-1 mx-3 border-b border-dotted border-parchment-border"></span>
+                <span>Page [#]</span>
+              </li>
+              <li class="flex justify-between items-baseline">
+                <span>[Recipe Name]</span>
+                <span class="flex-1 mx-3 border-b border-dotted border-parchment-border"></span>
+                <span>Page [#]</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Chapter 5 -->
+          <div>
+            <h3 class="font-serif text-xl font-bold text-espresso border-b border-cinnamon/40 pb-2 mb-3 flex items-center justify-between">
+              <span>Drinks &amp; Holiday Traditions</span>
+              <span class="text-xs font-sans font-normal text-charcoal-muted uppercase tracking-wider">Chapter 5</span>
+            </h3>
+            <ul class="space-y-2 text-sm sm:text-base text-charcoal-muted italic pl-1">
+              <li class="flex justify-between items-baseline">
+                <span>[Recipe Name]</span>
+                <span class="flex-1 mx-3 border-b border-dotted border-parchment-border"></span>
+                <span>Page [#]</span>
+              </li>
+              <li class="flex justify-between items-baseline">
+                <span>[Recipe Name]</span>
+                <span class="flex-1 mx-3 border-b border-dotted border-parchment-border"></span>
+                <span>Page [#]</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Subtle Footer (Hidden on Print) -->
+  <footer class="no-print text-center py-6 px-4 text-xs text-charcoal-muted">
+    The Warner / Kiss / Russell Family Cookbook &nbsp;•&nbsp; Heirloom Kitchen Collection
+  </footer>
+
+  <script>
+    function showView(viewName) {
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.getAttribute('data-nav') === viewName) {
+          btn.classList.add('bg-cinnamon', 'text-parchment', 'shadow-sm');
+          btn.classList.remove('text-parchment-dark/80', 'hover:bg-parchment/10');
+        } else {
+          btn.classList.remove('bg-cinnamon', 'text-parchment', 'shadow-sm');
+          btn.classList.add('text-parchment-dark/80', 'hover:bg-parchment/10');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      showView('cover');
+    });
+  </script>
+</body>
+</html>
