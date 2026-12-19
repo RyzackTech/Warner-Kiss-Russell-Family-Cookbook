@@ -199,4 +199,259 @@
             <button data-scale="0.5" onclick="setScale(0.5)" class="scale-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer border">
               0.5× (Half)
             </button>
-            <button data-scale="1" onclick="setScale(1)" class="scale-btn px-3 py-2 rounded-lg text-xs sm:text
+            <button data-scale="1" onclick="setScale(1)" class="scale-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer border">
+              1× (Original)
+            </button>
+            <button data-scale="1.5" onclick="setScale(1.5)" class="scale-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer border">
+              1.5×
+            </button>
+            <button data-scale="2" onclick="setScale(2)" class="scale-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer border">
+              2× (Double)
+            </button>
+            <button data-scale="3" onclick="setScale(3)" class="scale-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer border">
+              3× (Triple)
+            </button>
+          </div>
+        </div>
+
+        <!-- Active Scale Badge for Print Only -->
+        <p id="print-scale-note" class="hidden print:block text-xs italic text-charcoal-muted mb-4">
+          Scaled at: 1× (Original Recipe)
+        </p>
+
+        <!-- Ingredients & Directions Two-Column Layout on Desktop -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 mb-8">
+          <!-- Ingredients Column -->
+          <div class="md:col-span-5 print-break">
+            <h2 class="font-serif text-xl font-bold text-espresso border-b border-cinnamon/40 pb-2 mb-4">
+              Ingredients
+            </h2>
+
+            <!-- Meat Sauce -->
+            <p class="text-xs uppercase tracking-widest font-bold text-cinnamon mb-2.5">Meat Sauce</p>
+            <ul id="list-meat-sauce" class="space-y-2.5 mb-6 text-sm sm:text-[15px] leading-snug"></ul>
+
+            <!-- Noodles & Cheese -->
+            <p class="text-xs uppercase tracking-widest font-bold text-cinnamon mb-2.5">Noodles &amp; Cheese Mixture</p>
+            <ul id="list-noodles-cheese" class="space-y-2.5 text-sm sm:text-[15px] leading-snug"></ul>
+          </div>
+
+          <!-- Directions Column -->
+          <div class="md:col-span-7 print-break">
+            <h2 class="font-serif text-xl font-bold text-espresso border-b border-cinnamon/40 pb-2 mb-4">
+              Directions
+            </h2>
+            <ol class="space-y-4 text-sm sm:text-[15px] leading-relaxed text-charcoal">
+              <li class="flex gap-3">
+                <span class="flex-shrink-0 w-7 h-7 rounded-full bg-espresso text-parchment font-serif font-bold text-xs flex items-center justify-center mt-0.5">1</span>
+                <span><strong class="text-espresso">Brown meat</strong> slowly; spoon off excess fat. Add the next 6 ingredients (garlic, parsley flakes, basil, salt, tomatoes, and tomato paste). Simmer uncovered <strong>30 minutes</strong> to blend flavors, stirring occasionally.</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="flex-shrink-0 w-7 h-7 rounded-full bg-espresso text-parchment font-serif font-bold text-xs flex items-center justify-center mt-0.5">2</span>
+                <span><strong class="text-espresso">Cook noodles</strong> in boiling salted water till tender; drain and rinse in cold water. Meanwhile, combine cottage cheese with beaten eggs, salt, pepper, parsley flakes, and Parmesan cheese.</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="flex-shrink-0 w-7 h-7 rounded-full bg-espresso text-parchment font-serif font-bold text-xs flex items-center justify-center mt-0.5">3</span>
+                <span><strong class="text-espresso">Assemble:</strong> Place <em>half</em> the noodles in a 13×9×2-inch baking dish; spread <em>half</em> the cottage-cheese mixture over; add <em>half</em> the Mozzarella cheese and <em>half</em> the meat sauce. Repeat layers.</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="flex-shrink-0 w-7 h-7 rounded-full bg-espresso text-parchment font-serif font-bold text-xs flex items-center justify-center mt-0.5">4</span>
+                <span><strong class="text-espresso">Bake</strong> at <strong>375°F for 30 minutes</strong>. Garnish with triangles of Mozzarella cheese.</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="flex-shrink-0 w-7 h-7 rounded-full bg-espresso text-parchment font-serif font-bold text-xs flex items-center justify-center mt-0.5">5</span>
+                <span><strong class="text-espresso">Rest:</strong> Let stand <strong>10 to 15 minutes</strong> before cutting in squares—filling will set slightly.</span>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Family Notes & Story Box -->
+        <div class="print-break bg-parchment-dark border-l-4 border-cinnamon rounded-r-xl p-5 sm:p-6">
+          <h3 class="font-serif text-base font-bold text-espresso mb-1.5 flex items-center gap-2">
+            <span>✦</span> Family Notes &amp; Story
+          </h3>
+          <p class="font-serif italic text-sm sm:text-[15px] text-charcoal leading-relaxed">
+            Handwritten notes from Nana’s page: <strong class="not-italic text-espresso">×1.5</strong> circled at the top (for the meat sauce) and <strong class="not-italic text-espresso">×3</strong> next to the cottage-cheese mixture—plus a margin note for her pans (“my pans”).
+          </p>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Subtle Footer (Hidden on Print) -->
+  <footer class="no-print text-center py-6 px-4 text-xs text-charcoal-muted">
+    The Warner / Kiss / Russell Family Cookbook &nbsp;•&nbsp; Heirloom Kitchen Collection
+  </footer>
+
+  <script>
+    const BASE_SERVINGS = 12;
+
+    const MEAT_SAUCE_INGREDIENTS = [
+      { id: 'ms-1', qty: 1, unitSingular: 'pound', unitPlural: 'pounds', rest: 'Italian sausage, bulk pork sausage, or ground beef' },
+      { id: 'ms-2', qty: 1, unitSingular: 'clove', unitPlural: 'cloves', rest: 'garlic, minced' },
+      { id: 'ms-3', qty: 1, unitSingular: 'tablespoon', unitPlural: 'tablespoons', rest: 'parsley flakes' },
+      { id: 'ms-4', qty: 1, unitSingular: 'tablespoon', unitPlural: 'tablespoons', rest: 'basil' },
+      { id: 'ms-5', qty: 1.5, unitSingular: 'teaspoon', unitPlural: 'teaspoons', rest: 'salt' },
+      {
+        id: 'ms-6',
+        qty: 1,
+        unitSingular: '1-pound can',
+        unitPlural: '1-pound cans',
+        secondaryQty: 2,
+        secondaryUnitSingular: 'cup',
+        secondaryUnitPlural: 'cups',
+        rest: 'tomatoes'
+      },
+      {
+        id: 'ms-7',
+        qty: 2,
+        unitSingular: '6-ounce can',
+        unitPlural: '6-ounce cans',
+        secondaryQty: 4 / 3,
+        secondaryUnitSingular: 'cup',
+        secondaryUnitPlural: 'cups',
+        rest: 'tomato paste'
+      },
+    ];
+
+    const NOODLES_CHEESE_INGREDIENTS = [
+      { id: 'nc-1', qty: 10, unitSingular: 'ounce', unitPlural: 'ounces', rest: 'lasagna or wide noodles' },
+      { id: 'nc-2', qty: 3, unitSingular: 'cup', unitPlural: 'cups', rest: 'cream-style cottage cheese' },
+      { id: 'nc-3', qty: 2, unitSingular: 'beaten egg', unitPlural: 'beaten eggs', rest: '' },
+      { id: 'nc-4', qty: 1, unitSingular: 'teaspoon', unitPlural: 'teaspoons', rest: 'salt' },
+      { id: 'nc-5', qty: 0.5, unitSingular: 'teaspoon', unitPlural: 'teaspoons', rest: 'pepper' },
+      { id: 'nc-6', qty: 2, unitSingular: 'tablespoon', unitPlural: 'tablespoons', rest: 'parsley flakes' },
+      { id: 'nc-7', qty: 0.5, unitSingular: 'cup', unitPlural: 'cups', rest: 'grated Parmesan cheese' },
+      { id: 'nc-8', qty: 1, unitSingular: 'pound', unitPlural: 'pounds', rest: 'Mozzarella cheese, sliced thin' },
+    ];
+
+    let currentScale = 1;
+    const checkedItems = new Set();
+
+    function formatFraction(value) {
+      const tolerance = 0.03;
+      const whole = Math.floor(value + tolerance);
+      const frac = value - whole;
+
+      const commonFractions = [
+        { val: 0, glyph: '' },
+        { val: 1 / 8, glyph: '⅛' },
+        { val: 1 / 4, glyph: '¼' },
+        { val: 1 / 3, glyph: '⅓' },
+        { val: 3 / 8, glyph: '⅜' },
+        { val: 1 / 2, glyph: '½' },
+        { val: 5 / 8, glyph: '⅝' },
+        { val: 2 / 3, glyph: '⅔' },
+        { val: 3 / 4, glyph: '¾' },
+        { val: 7 / 8, glyph: '⅞' },
+      ];
+
+      let best = commonFractions[0];
+      let minDiff = Math.abs(frac - best.val);
+
+      for (const f of commonFractions) {
+        const diff = Math.abs(frac - f.val);
+        if (diff < minDiff) {
+          minDiff = diff;
+          best = f;
+        }
+      }
+
+      if (Math.abs(frac - 1) < minDiff) {
+        return String(whole + 1);
+      }
+
+      if (whole === 0 && best.glyph) return best.glyph;
+      if (whole > 0 && best.glyph) return `${whole}${best.glyph}`;
+      return String(whole);
+    }
+
+    function getUnit(qty, singular, plural) {
+      return qty > 1.01 ? plural : singular;
+    }
+
+    function renderIngredientList(containerId, items) {
+      const ul = document.getElementById(containerId);
+      if (!ul) return;
+
+      ul.innerHTML = items.map(item => {
+        const scaledQty = item.qty * currentScale;
+        const qtyText = formatFraction(scaledQty);
+        const unitText = getUnit(scaledQty, item.unitSingular, item.unitPlural);
+
+        let secondaryText = '';
+        if (item.secondaryQty !== undefined) {
+          const secScaled = item.secondaryQty * currentScale;
+          const secQtyText = formatFraction(secScaled);
+          const secUnitText = getUnit(secScaled, item.secondaryUnitSingular, item.secondaryUnitPlural);
+          secondaryText = ` (${secQtyText} ${secUnitText})`;
+        }
+
+        const isChecked = checkedItems.has(item.id) ? 'checked' : '';
+        const restPart = item.rest ? ` ${item.rest}` : '';
+
+        return `
+          <li class="flex items-start gap-2.5">
+            <input
+              type="checkbox"
+              id="${item.id}"
+              class="ing-checkbox mt-1 w-4 h-4 rounded cursor-pointer flex-shrink-0"
+              ${isChecked}
+              onchange="toggleCheck('${item.id}')"
+            />
+            <label for="${item.id}" class="ing-label cursor-pointer select-none transition-colors text-charcoal">
+              <strong class="text-espresso">${qtyText}</strong> ${unitText}${secondaryText}${restPart}
+            </label>
+          </li>
+        `;
+      }).join('');
+    }
+
+    function setScale(scale) {
+      currentScale = scale;
+
+      const scaledServings = BASE_SERVINGS * scale;
+      document.getElementById('yield-display').textContent = `${formatFraction(scaledServings)} servings`;
+
+      const printNote = document.getElementById('print-scale-note');
+      if (printNote) {
+        printNote.textContent = `Scaled at: ${scale}×${scale === 1 ? ' (Original Recipe)' : ''}`;
+      }
+
+      document.querySelectorAll('.scale-btn').forEach(btn => {
+        const btnScale = parseFloat(btn.getAttribute('data-scale'));
+        if (btnScale === scale) {
+          btn.classList.add('bg-cinnamon', 'text-parchment', 'border-espresso', 'shadow-sm');
+          btn.classList.remove('bg-parchment', 'text-espresso', 'border-parchment-border', 'hover:bg-parchment-border/50');
+        } else {
+          btn.classList.remove('bg-cinnamon', 'text-parchment', 'border-espresso', 'shadow-sm');
+          btn.classList.add('bg-parchment', 'text-espresso', 'border-parchment-border', 'hover:bg-parchment-border/50');
+        }
+      });
+
+      renderIngredientList('list-meat-sauce', MEAT_SAUCE_INGREDIENTS);
+      renderIngredientList('list-noodles-cheese', NOODLES_CHEESE_INGREDIENTS);
+    }
+
+    function toggleCheck(id) {
+      if (checkedItems.has(id)) {
+        checkedItems.delete(id);
+      } else {
+        checkedItems.add(id);
+      }
+    }
+
+    function resetCheckmarks() {
+      checkedItems.clear();
+      renderIngredientList('list-meat-sauce', MEAT_SAUCE_INGREDIENTS);
+      renderIngredientList('list-noodles-cheese', NOODLES_CHEESE_INGREDIENTS);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setScale(1);
+    });
+  </script>
+</body>
+</html>
