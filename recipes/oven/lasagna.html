@@ -110,6 +110,207 @@
   <!-- Top Navigation Bar (Hidden on Print) -->
   <header class="no-print sticky top-0 z-30 bg-espresso text-parchment shadow-md border-b border-cinnamon/50">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <!-- Brand -->
+      <a href="../../index.html" class="text-left group focus:outline-none">
+        <span class="block text-[10px] uppercase tracking-[0.2em] text-parchment-dark/80 font-sans">Heirloom Kitchen Collection</span>
+        <span class="font-serif text-base sm:text-lg font-bold tracking-tight group-hover:text-parchment-dark transition-colors">
+          Warner / Kiss / Russell Cookbook
+        </span>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto pb-0.5 sm:pb-0" aria-label="Recipe navigation">
+        <a href="../../index.html" class="px-3 py-1.5 rounded-lg text-sm font-bold text-parchment-dark/90 hover:bg-parchment/10 transition-all whitespace-nowrap">
+          ← Back to Cookbook
+        </a>
+        <span class="px-3 py-1.5 rounded-lg text-sm font-bold bg-cinnamon text-parchment shadow-sm whitespace-nowrap">
+          Baked Lasagna
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+    <section id="view-lasagna" class="view-section">
+      <div class="paper-card rounded-2xl p-6 sm:p-10 border border-parchment-border">
+
+        <!-- Recipe Header -->
+        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 border-b-2 border-cinnamon/30 pb-5 mb-6">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 text-xs uppercase tracking-widest text-cinnamon font-bold mb-2">
+              <span>Main Dish</span>
+              <span>•</span>
+              <span>Oven / Baked Recipe</span>
+            </div>
+            <h1 class="font-serif text-3xl sm:text-4xl font-black text-espresso mb-1">Baked Lasagna</h1>
+            <p class="text-sm sm:text-base text-charcoal-muted">
+              <span class="font-bold text-espresso">From the kitchen of:</span> Nana
+            </p>
+          </div>
+
+          <!-- Action Buttons (Hidden on Print) -->
+          <div class="no-print flex items-center gap-2 self-start">
+            <button onclick="resetCheckmarks()" class="px-3 py-2 rounded-lg text-xs font-bold text-charcoal-muted bg-parchment-dark hover:bg-parchment-border border border-parchment-border transition-colors cursor-pointer">
+              Reset Checkmarks
+            </button>
+            <button onclick="window.print()" class="px-4 py-2 rounded-lg text-xs font-bold text-parchment bg-espresso hover:bg-cinnamon shadow-sm transition-colors flex items-center gap-1.5 cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0 1 10.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0 .229 2.523a1.125 1.125 0 0 1-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0 0 21 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 0 0-1.913-.247M6.34 18H5.25A2.25 2.25 0 0 1 3 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 0 1 1.913-.247m10.5 0a48.536 48.536 0 0 0-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5Zm-3 0h.008v.008H15V10.5Z" />
+              </svg>
+              Print Recipe
+            </button>
+          </div>
+        </div>
+
+        <!-- Metadata Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+          <div class="bg-parchment-dark border border-parchment-border rounded-xl p-3 text-center">
+            <span class="block text-[11px] uppercase tracking-wider font-bold text-cinnamon mb-0.5">Prep Time</span>
+            <span class="text-sm font-bold text-espresso">~25 mins</span>
+            <span class="block text-xs text-charcoal-muted">+ 30 min simmer</span>
+          </div>
+          <div class="bg-parchment-dark border border-parchment-border rounded-xl p-3 text-center">
+            <span class="block text-[11px] uppercase tracking-wider font-bold text-cinnamon mb-0.5">Cook Time</span>
+            <span class="text-sm font-bold text-espresso">30 mins</span>
+          </div>
+          <div class="bg-parchment-dark border border-parchment-border rounded-xl p-3 text-center">
+            <span class="block text-[11px] uppercase tracking-wider font-bold text-cinnamon mb-0.5">Oven Temp</span>
+            <span class="text-sm font-bold text-espresso">375°F</span>
+          </div>
+          <div class="bg-parchment-dark border border-cinnamon/50 rounded-xl p-3 text-center">
+            <span class="block text-[11px] uppercase tracking-wider font-bold text-cinnamon mb-0.5">Yield / Serves</span>
+            <span id="yield-display" class="text-sm font-black text-espresso">12 servings</span>
+          </div>
+        </div>
+
+        <!-- Equipment -->
+        <div class="bg-parchment-dark/60 border border-parchment-border rounded-xl px-4 py-2.5 text-sm text-charcoal mb-6">
+          <span class="font-bold text-espresso">Equipment / Pan Size:</span> 13×9×2-inch baking dish
+        </div>
+
+        <!-- Interactive Scaling Controls (Hidden on Print) -->
+        <div class="no-print bg-parchment-dark border border-cinnamon/30 rounded-xl p-4 mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <p class="font-serif font-bold text-sm text-espresso">Scale Ingredients</p>
+            <p class="text-xs text-charcoal-muted">Tap a multiplier to recalculate every amount automatically.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5" role="group" aria-label="Recipe scaling options">
+            <button data-scale="0.5" onclick="setScale(0.5)" class="scale-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer border">
+              0.5× (Half)
+            </button>
+            <button data-scale="1" onclick="setScale(1)" class="scale-btn px-3 py-2 rounded-lg text-xs sm:text<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baked Lasagna — The Warner / Kiss / Russell Family Cookbook</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Merriweather (serif) & Lato (sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: '#4a2e1b',
+            cinnamon: '#8b5a2b',
+            'cinnamon-light': '#b07d4f',
+            parchment: '#fbf7f2',
+            'parchment-dark': '#f3ede6',
+            'parchment-border': '#dfd3c3',
+            charcoal: '#2c241e',
+            'charcoal-muted': '#5c4e43',
+          },
+          fontFamily: {
+            serif: ['"Merriweather"', 'Georgia', 'serif'],
+            sans: ['"Lato"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base heirloom styling */
+    body {
+      background-color: #f3ede6;
+      color: #2c241e;
+      font-family: 'Lato', system-ui, sans-serif;
+    }
+
+    /* Subtle paper texture effect */
+    .paper-card {
+      background-color: #fbf7f2;
+      box-shadow: 0 10px 30px -10px rgba(74, 46, 27, 0.12), 0 4px 10px -4px rgba(74, 46, 27, 0.06);
+    }
+
+    /* Custom ingredient checkbox styling */
+    .ing-checkbox:checked + .ing-label {
+      text-decoration: line-through;
+      color: #8c7b6c;
+    }
+
+    .ing-checkbox {
+      accent-color: #8b5a2b;
+    }
+
+    /* Smooth view transitions */
+    .view-section {
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Print-friendly styles */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #2c241e !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .paper-card {
+        box-shadow: none !important;
+        border: none !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .print-break {
+        break-inside: avoid;
+      }
+      .ing-checkbox {
+        appearance: none;
+        -webkit-appearance: none;
+        border: 1.5px solid #8b5a2b;
+        width: 14px;
+        height: 14px;
+        border-radius: 3px;
+        display: inline-block;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-cinnamon/20 selection:text-espresso">
+
+  <!-- Top Navigation Bar (Hidden on Print) -->
+  <header class="no-print sticky top-0 z-30 bg-espresso text-parchment shadow-md border-b border-cinnamon/50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <!-- Brand (Replace href with your Google Sites main cookbook URL if embedding) -->
       <a href="../../index.html" class="text-left group focus:outline-none">
         <span class="block text-[10px] uppercase tracking-[0.2em] text-parchment-dark/80 font-sans">Heirloom Kitchen Collection</span>
